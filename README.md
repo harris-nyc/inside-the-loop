@@ -26,7 +26,7 @@ All 14 subjects improved from 1 to 3 loops. 363 answers were fixed and 103 broke
 |---|---|---|---|---|---|
 | 5-step puzzles right | 12% | 20% | 61% | 77% | 90% |
 
-On 8-step puzzles, going from 5 to 10 loops took it from 59 to 122 right out of 300, even though the model never trained past 5. With the clues shuffled, extra loops help much less.
+On 8-step puzzles, going from 5 to 10 loops took it from 59 to 122 right out of 300, even though the model never trained past 5. 52 of those 122 were wrong at every loop count from 1 to 5. With the clues shuffled, extra loops help much less.
 
 **3. Too many loops can hurt.** 4-step lookup puzzles with the clues shuffled, 300 puzzles.
 
@@ -34,7 +34,7 @@ On 8-step puzzles, going from 5 to 10 loops took it from 59 to 122 right out of 
 |---|---|---|---|---|---|---|
 | Right | 22% | 28% | 79% | 84% | 74% | 71% |
 
-From 5 to 16 loops it lost 41 answers it already had and gained 3. Of the 32 it lost between 5 and 10 loops, 17 went back to the same wrong answer it gave at 2 loops. The model was trained on 1 to 5 loops, so 10 and 16 are outside its training. It depends on the task: 5-step puzzles with clues in order stay about flat, and 8-step ones keep improving.
+From 5 to 16 loops it lost 41 answers it already had and gained 3. Of the 32 it lost between 5 and 10 loops, 17 went back to the same wrong answer it gave at 2 loops. The model was trained on 1 to 5 loops, so 10 and 16 are outside its training. On 200 one-step truth-teller puzzles (yes or no), it went from 200 right at 3 loops to 162 at 10. It depends on the task: 5-step puzzles with clues in order stay about flat, and 8-step ones keep improving.
 
 **4. Simulated dynamic looping.** One rule: loop until the model is 90% sure, then stop (maximum 5). Nothing tells it how hard a puzzle is.
 
@@ -64,7 +64,7 @@ This is a replay of separate runs, not a model that decides live. On shuffled pu
 - **This does not compare looped and non-looped models.** It is one looped model at different settings.
 - **1 loop is not a normal model.** This one was mostly trained at 3 loops, so part of every 1 to 3 gain is a return to its usual setting. The gains from 3 to 5 and from 5 to 10 avoid that problem.
 - **I only tested this one model.** Other looped models may behave differently.
-- **More loops cost more.** One short answer took 30 / 38 / 47 / 67 ms at 1 / 2 / 3 / 5 loops.
+- **More loops cost more.** One short answer took 30 / 38 / 47 / 67 ms at 1 / 2 / 3 / 5 loops. On the 400 STEM questions, 3 loops wrote 41% fewer tokens but used 28% more GPU energy than 1 loop.
 - The shuffled puzzles were the main test chosen in advance (4 steps: 22% at 1 loop, 79% at 3). The in-order puzzles were a planned second version. The dynamic looping replay and the "90%+ sure" counts came later, from the same data.
 - More limits, and every column explained: [data/README.md](data/README.md).
 
@@ -100,7 +100,7 @@ I tidied these steps after the run and have not retested them on a fresh machine
 |---|---|
 | `code/` | Question generators, runner, scoring, number check |
 | `data/` | Every question, answer and probability |
-| `visuals/` | Images and videos, plus the scripts that draw them from `data/` |
+| `visuals/` | Images and videos. `blue/` is drawn from `data/` by `src/`; `codex/` and `gemini/` were made with those tools |
 
 To redraw the visuals: `cd visuals/src && npm install && pip install playwright && playwright install chromium`, then `THEME=blue python3 scale.py` (needs ffmpeg; `THEME=green` also works).
 

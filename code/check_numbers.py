@@ -49,6 +49,10 @@ lost = [v for v in heist("both", 4) if v[5]["ok"] > v[10]["ok"]]
 show("  lost from 5 to 10 loops, and how many went back to their 2-loop answer", [len(lost), sum(v[10]["predicted"] == v[2]["predicted"] for v in lost)], [32, 17])
 show("8-step puzzles in order, 5/10 loops (of 300)", [sum(v[p]["ok"] for v in heist("ordered", 8)) for p in (5, 10)], [59, 122])
 
+show("  right at 10 loops but wrong at every loop count from 1 to 5", sum(v[10]["ok"] and not any(v[p]["ok"] for p in range(1, 6)) for v in heist("ordered", 8)), 52)
+liars = [v for v in M.values() if v[1]["task"] == "liars" and v[1]["steps"] == "1"]
+show("1-step truth-teller puzzles, 3/10 loops (of 200)", [len(liars)] + [sum(v[p]["ok"] for v in liars) for p in (3, 10)], [200, 200, 162])
+
 
 def stop(v, ladder=(1, 2, 3, 4, 5)):  # simulated dynamic looping: stop at the first loop count that is 90%+ sure
     return next(p for p in ladder if p == ladder[-1] or v[p]["sure"])
@@ -66,6 +70,8 @@ show("  MMLU-Pro: dynamic %, its average loops, then fixed 3 loops %", [round(10
 show("thinking on, right at 1/3/5 loops (of 400)", [sum(v[p][0] for v in T.values()) for p in (1, 3, 5)], [294, 345, 351])
 show("  total tokens written", [sum(v[p][1] for v in T.values()) for p in (1, 3, 5)], [1898826, 1129273, 1026091])
 show("  hit the token limit", [sum(v[p][2] for v in T.values()) for p in (1, 3, 5)], [81, 27, 21])
+kj = {int(r["passes"]): float(r["energy_kj"]) for r in csv.DictReader(open(D / "thinking_cost.csv"))}
+show("  GPU energy for the 400 questions, 3 loops vs 1 (%)", round(100 * (kj[3] / kj[1] - 1)), 28)
 cs = [v for v in T.values() if v[1][3] == "computer_science"]
 show("  computer science, right at 1/3/5 loops (of 80)", [sum(v[p][0] for v in cs) for p in (1, 3, 5)], [57, 67, 72])
 show("  computer science, tokens written", [sum(v[p][1] for v in cs) for p in (1, 3, 5)], [350396, 188857, 140245])

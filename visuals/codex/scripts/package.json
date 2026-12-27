@@ -1,0 +1,8 @@
+{
+  "name": "inside-the-loop-signal",
+  "version": "1.0.0",
+  "description": "Three comparisons and two replays for Inside the Loop",
+  "private": true,
+  "scripts": {"test": "node check.js", "build": "bash build.sh"},
+  "dependencies": {"@napi-rs/canvas": "0.1.100"}
+}
